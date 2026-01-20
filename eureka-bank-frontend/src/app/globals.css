@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bank-primary: #1e3c72;
+  --bank-secondary: #2a5298;
+  --bank-success: #28a745;
+  --bank-danger: #dc3545;
+  --bank-warning: #ffc107;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Account status indicators */
+.account-available {
+  background: linear-gradient(145deg, #d4edda, #c3e6cb);
+  border: 2px solid #28a745;
+}
+
+.account-locked {
+  background: linear-gradient(145deg, #f8d7da, #f5c6cb);
+  border: 2px solid #dc3545;
+}
+
+.account-locked-by-me {
+  background: linear-gradient(145deg, #fff3cd, #ffeeba);
+  border: 2px solid #ffc107;
+}
+
+/* Pulse animation for locked accounts */
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+  }
+}
+
+.pulse-locked {
+  animation: pulse-red 2s infinite;
+}
+
+/* Transaction type colors */
+.tx-deposit {
+  color: #28a745;
+}
+
+.tx-withdrawal {
+  color: #dc3545;
+}
+
+.tx-transfer-in {
+  color: #17a2b8;
+}
+
+.tx-transfer-out {
+  color: #fd7e14;
+}
+
+/* Card hover effects */
+.account-card {
+  transition: all 0.3s ease;
+}
+
+.account-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-bank-primary hover:bg-bank-secondary text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200;
+}
+
+.btn-success {
+  @apply bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200;
+}
+
+.btn-danger {
+  @apply bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200;
+}
+
+.btn-warning {
+  @apply bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--bank-primary);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+/* Teller window styles */
+.teller-window {
+  @apply bg-white rounded-xl shadow-2xl overflow-hidden;
+  min-height: 600px;
+}
+
+.teller-header {
+  @apply bg-gradient-to-r from-bank-primary to-bank-secondary text-white p-4;
+}
+
+/* Toast notifications */
+.toast {
+  @apply fixed bottom-4 right-4 p-4 rounded-lg shadow-lg z-50 max-w-sm;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.toast-success {
+  @apply bg-green-500 text-white;
+}
+
+.toast-error {
+  @apply bg-red-500 text-white;
+}
+
+.toast-warning {
+  @apply bg-yellow-500 text-white;
+}
+
+.toast-info {
+  @apply bg-blue-500 text-white;
+}

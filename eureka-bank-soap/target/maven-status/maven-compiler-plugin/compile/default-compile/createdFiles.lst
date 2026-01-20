@@ -1,0 +1,11 @@
+com\eurekabank\model\Account.class
+com\eurekabank\repository\AccountRepository.class
+com\eurekabank\model\Transaction.class
+com\eurekabank\model\OperationResult.class
+com\eurekabank\model\Transaction$TransactionType.class
+com\eurekabank\model\AccountList.class
+com\eurekabank\filter\CorsFilter.class
+com\eurekabank\config\WebSocketConfig.class
+com\eurekabank\service\BankService.class
+com\eurekabank\websocket\AccountNotificationEndpoint.class
+com\eurekabank\servlet\AccountRestServlet.class

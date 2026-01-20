@@ -1,0 +1,5 @@
+{
+  "/multiview/page": "app/multiview/page.js",
+  "/page": "app/page.js",
+  "/teller/[id]/page": "app/teller/[id]/page.js"
+}

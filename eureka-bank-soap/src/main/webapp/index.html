@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eureka Bank - SOAP Web Service</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            text-align: center;
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        .service-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .service-info h3 {
+            color: #2a5298;
+            margin-top: 0;
+        }
+        .endpoint {
+            background: #e9ecef;
+            padding: 10px 15px;
+            border-radius: 3px;
+            font-family: monospace;
+            word-break: break-all;
+        }
+        .operations {
+            margin: 20px 0;
+        }
+        .operation {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .operation h4 {
+            color: #1e3c72;
+            margin: 0 0 10px 0;
+        }
+        .operation p {
+            color: #666;
+            margin: 0;
+            font-size: 14px;
+        }
+        a {
+            color: #2a5298;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .status {
+            text-align: center;
+            padding: 10px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🏦</div>
+        <h1>Eureka Bank - SOAP Web Service</h1>
+        
+        <div class="status">
+            ✅ Servicio en ejecución
+        </div>
+
+        <div class="service-info">
+            <h3>📡 Endpoint SOAP</h3>
+            <div class="endpoint">
+                <a href="services/BankService?wsdl" target="_blank">
+                    http://10.40.15.168:8080/eureka-bank/services/BankService?wsdl
+                </a>
+            </div>
+        </div>
+
+        <div class="service-info">
+            <h3>🔌 WebSocket (Tiempo Real)</h3>
+            <div class="endpoint">
+                ws://10.40.15.168:8080/eureka-bank/ws/accounts
+            </div>
+        </div>
+
+        <div class="service-info">
+            <h3>🌐 API REST (Auxiliar)</h3>
+            <div class="endpoint">
+                <a href="api/accounts" target="_blank">
+                    http://10.40.15.168:8080/eureka-bank/api/accounts
+                </a>
+            </div>
+        </div>
+
+        <div class="operations">
+            <h3>📋 Operaciones SOAP Disponibles</h3>
+            
+            <div class="operation">
+                <h4>getAllAccounts</h4>
+                <p>Obtiene todas las cuentas bancarias del sistema.</p>
+            </div>
+
+            <div class="operation">
+                <h4>getAccount</h4>
+                <p>Obtiene una cuenta específica por número de cuenta.</p>
+            </div>
+
+            <div class="operation">
+                <h4>lockAccount</h4>
+                <p>Bloquea una cuenta para uso exclusivo de un cajero.</p>
+            </div>
+
+            <div class="operation">
+                <h4>unlockAccount</h4>
+                <p>Desbloquea una cuenta para liberar su uso.</p>
+            </div>
+
+            <div class="operation">
+                <h4>deposit</h4>
+                <p>Realiza un depósito en una cuenta (requiere bloqueo previo).</p>
+            </div>
+
+            <div class="operation">
+                <h4>withdraw</h4>
+                <p>Realiza un retiro de una cuenta (requiere bloqueo previo).</p>
+            </div>
+
+            <div class="operation">
+                <h4>transfer</h4>
+                <p>Transfiere fondos entre cuentas (requiere bloqueo de cuenta origen).</p>
+            </div>
+
+            <div class="operation">
+                <h4>getAccountMovements</h4>
+                <p>Obtiene los movimientos recientes de una cuenta.</p>
+            </div>
+
+            <div class="operation">
+                <h4>isAccountAvailable</h4>
+                <p>Verifica si una cuenta está disponible (no bloqueada).</p>
+            </div>
+        </div>
+
+        <div class="service-info">
+            <h3>🧪 Cuentas de Prueba</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background: #e9ecef;">
+                    <th style="padding: 10px; text-align: left;">Cuenta</th>
+                    <th style="padding: 10px; text-align: left;">Titular</th>
+                    <th style="padding: 10px; text-align: right;">Saldo Inicial</th>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;">1001</td>
+                    <td style="padding: 10px;">Juan Pérez García</td>
+                    <td style="padding: 10px; text-align: right;">$5,000.00</td>
+                </tr>
+                <tr style="background: #f8f9fa;">
+                    <td style="padding: 10px;">1002</td>
+                    <td style="padding: 10px;">María López Rodríguez</td>
+                    <td style="padding: 10px; text-align: right;">$7,500.50</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;">1003</td>
+                    <td style="padding: 10px;">Carlos Sánchez Martínez</td>
+                    <td style="padding: 10px; text-align: right;">$3,200.75</td>
+                </tr>
+                <tr style="background: #f8f9fa;">
+                    <td style="padding: 10px;">1004</td>
+                    <td style="padding: 10px;">Ana Torres Vargas</td>
+                    <td style="padding: 10px; text-align: right;">$12,000.00</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;">1005</td>
+                    <td style="padding: 10px;">Roberto Méndez Luna</td>
+                    <td style="padding: 10px; text-align: right;">$850.25</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
